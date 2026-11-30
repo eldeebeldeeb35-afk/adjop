@@ -10,6 +10,7 @@ python motion/pipeline/cues.py    motion/episodes/02/episode.json   # يطلّع
 python motion/pipeline/render.py  motion/episodes/02/episode.json   # يرندر نوافذ الـcues فقط (--full للكل)
 ```
 
+- الآيات (نص كامل + آية السياق) والأحاديث: `motion/quran/`. التلاوة تتحط في `episodes/02/recitation/<id>.mp3` ثم `python motion/pipeline/render_verses.py` يطلّع `out/verse_<id>.webm` (شفاف) و`.mp4` والمؤشر ماشي مع النطق. الأحاديث بتتركّب تلقائي في render.py مع كلامك.
 - `episode.json`: الكلمات المحفّزة (حلال/حرام/٣ حاجات)، نص القائمة، ملفات الـB-roll وتوقيتها.
 - «حلال/حرام» تظهر عند اليد المرفوعة (معصم أعلى من الكتف)، ولو اليد مش ظاهرة تظهر على `side`.
 - «٣ حاجات» تظهر نقطة نقطة كل `gap` ثانية.

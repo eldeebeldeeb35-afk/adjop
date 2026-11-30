@@ -45,6 +45,7 @@ def stars(img, x, y, t, n=14):  # شرارات ذهبية صغيرة حوالي�
 _cache = {}
 def draw_cue(img, c, t):
     """img: RGBA بحجم الفريم. t: ثانية الفيديو."""
+    if c["kind"] == "verse": return draw_verse(img, c, t)
     dt = t - c["t"]
     if dt < 0: return
     if c["kind"] == "card":  # آية/حديث: كارت سفلي بخط ذهبي رفيع
@@ -78,3 +79,73 @@ def draw_cue(img, c, t):
             if k not in _cache: _cache[k] = text_layer(f"{it}  {i + 1}", 84, COL["cream"] if i % 2 else COL["gold"])
             paste_center(img, _cache[k], 1500, 260 + i * 150, pop(di / .5), min(1, di / .2))
             if di < .7: stars(img, 1500, 260 + i * 150, di, 8)
+
+
+# ---------- آيات وأحاديث: نص كامل + مؤشر بيتحرك مع التلاوة ----------
+QURAN_FONT = "motion/fonts/AmiriQuran.ttf"
+AR_DIG = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
+
+def display_words(items):
+    """items: [{"n":رقم الآية|None,"text":...}] -> قائمة كلمات العرض (مع علامة نهاية الآية)."""
+    out = []
+    for it in items:
+        out += [w for w in it["text"].replace("۞", "").split() if w]
+        if it.get("n") is not None: out.append("۝" + str(it["n"]).translate(AR_DIG))
+    return out
+
+def layout_verse(words, width=1500, max_h=560, base=64, face=None):
+    face = face or QURAN_FONT
+    for px in range(base, 30, -2):
+        f = font(face, px); sp = f.getlength(" ") * 1.1; lh = int(px * 1.95)
+        lines, cur, x = [], [], 0
+        for i, w in enumerate(words):
+            wl = f.getlength(w)
+            if cur and x + wl > width: lines.append(cur); cur, x = [], 0
+            cur.append((i, w, wl)); x += wl + sp
+        lines.append(cur)
+        if len(lines) * lh <= max_h: break
+    pos = {}
+    for r, ln in enumerate(lines):
+        tot = sum(wl for _, _, wl in ln) + sp * (len(ln) - 1); x = width / 2 + tot / 2   # RTL: نبدأ من اليمين
+        for i, w, wl in ln:
+            x -= wl; pos[i] = (x, r * lh + lh // 2, wl); x -= sp
+    return {"px": px, "lh": lh, "pos": pos, "h": len(lines) * lh, "w": width, "face": face}
+
+def _verse_panel(c):
+    k = ("v", c["id"])
+    if k in _cache: return _cache[k]
+    face = c.get("face") or (QURAN_FONT if c.get("quran", True) else S["fontBody"])
+    L = layout_verse(c["words"], face=face, base=c.get("base", 64), max_h=c.get("max_h", 560))
+    _cache[k] = (L, face); return _cache[k]
+
+def draw_verse(img, c, t):
+    """c: {id, words, tim:[[t0,t1]..] مطلق, label, src, y, quran}"""
+    t_in, t_end = c["tim"][0][0] - .9, c["tim"][-1][1] + 1.4
+    if t < t_in or t > t_end + .6: return
+    L, face = _verse_panel(c)
+    pad, head = 70, 96
+    pw, ph = L["w"] + pad * 2, L["h"] + head + pad + 30
+    a = min(1, (t - t_in) / .5) * min(1, (t_end + .6 - t) / .6)
+    P = Image.new("RGBA", (pw, ph), (0, 0, 0, 0)); d = ImageDraw.Draw(P)
+    d.rounded_rectangle((0, 0, pw - 1, ph - 1), 26, fill=(13, 11, 9, 226), outline=COL["gold"], width=2)
+    hf = font(S["fontBody"], 34); d.text((pw / 2, 52), c.get("label", ""), font=hf, fill=COL["gold"], anchor="mm")
+    d.line((pw / 2 - 90, 86, pw / 2 + 90, 86), fill=COL["deep"], width=2)
+    f = font(face, L["px"]); ox, oy = pad, head
+    cur = None
+    for i, w in enumerate(c["words"]):
+        x, y, wl = L["pos"][i]; t0, t1 = c["tim"][i]
+        if t >= t1: col = COL["gold"]
+        elif t >= t0: col = COL["cream"]; cur = (i, (t - t0) / max(t1 - t0, .05))
+        else: col = COL["cream"][:3] + (95,)
+        if i == (cur[0] if cur else -1):  # توهّج الكلمة الحالية
+            g = Image.new("RGBA", (pw, ph), (0, 0, 0, 0))
+            ImageDraw.Draw(g).text((ox + x, oy + y), w, font=f, fill=COL["gold"][:3] + (230,), anchor="lm")
+            P = Image.alpha_composite(P, g.filter(ImageFilter.GaussianBlur(14))); d = ImageDraw.Draw(P)
+        d.text((ox + x, oy + y), w, font=f, fill=col, anchor="lm")
+    if cur:  # المؤشر: خط ذهبي ينزلق تحت الكلمة (من يمين الكلمة لشمالها)
+        i, u = cur; x, y, wl = L["pos"][i]
+        mx = ox + x + wl * (1 - u); my = oy + y + L["px"] * .62
+        d.rounded_rectangle((ox + x, my - 3, ox + x + wl, my + 3), 3, fill=COL["deep"][:3] + (150,))
+        d.rounded_rectangle((mx - 22, my - 5, mx + 22, my + 5), 5, fill=COL["gold"])
+    if c.get("src"): d.text((pw / 2, ph - 34), c["src"], font=font(S["fontBody"], 28), fill=COL["sand"] if "sand" in COL else COL["cream"][:3] + (170,), anchor="mm")
+    paste_center(img, P, S["size"][0] / 2, c.get("y", S["size"][1] / 2) + (1 - min(1, (t - t_in) / .6)) * 40, 1, a)

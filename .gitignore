@@ -8,3 +8,4 @@ __pycache__/
 motion/episodes/*/raw.mp4
 motion/episodes/*/out/
 motion/episodes/*/analysis.json
+motion/episodes/*/recitation/

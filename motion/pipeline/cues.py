@@ -34,6 +34,22 @@ for tr in ep["triggers"]:
                 x, y = hand if hand else (W * (.72 if tr["side"] == "right" else .28), H * .3)
                 cues.append({"kind": "word", "t": t0, "dur": max(1.4, t1 - t0 + .9), "text": tr["text"],
                              "x": x, "y": max(120, y - 90), "color": tr.get("color", "gold"), "hand": bool(hand)})
+# أحاديث: توقيت كل كلمة من كلامك (مطابقة على مستوى الحرف مع النص الكامل)
+sys.path.insert(0, str(pathlib.Path(__file__).parent)); import align, overlay
+root = pathlib.Path(__file__).resolve().parents[1] / "quran"
+H = json.load(open(root / "hadith.json")); items = json.load(open(root / "items.json"))["hadith"]
+for it in items:
+    ws = overlay.display_words([{"text": H[it["id"]]["text"]}])
+    for ph in it["say"]:
+        pt = [norm(x) for x in ph.split()]
+        for i in range(len(toks) - len(pt) + 1):
+            if toks[i:i + len(pt)] != pt: continue
+            t0 = words[i]["t0"]; src = [w for w in words[i:i + len(ws) * 2] if w["t0"] < t0 + 40]
+            # نقطع المصدر عند أبعد كلمة معقولة لطول الحديث
+            src = src[:int(len(ws) * 1.5) + 2]
+            tim = align.align(ws, src, t0, src[-1]["t1"] if src else t0 + len(ws) * .4)
+            cues.append({"kind": "verse", "t": tim[0][0] - .9, "id": "h_" + it["id"], "words": ws, "tim": tim,
+                         "label": it["label"], "src": H[it["id"]]["src"], "quran": False, "y": 800, "base": 54, "max_h": 300})
 cues.sort(key=lambda c: c["t"])
 json.dump(cues, open(d / "cues.json", "w"), ensure_ascii=False, indent=1)
 print(len(cues), "cues (راجعها وعدّل يدويًا لو لزم)")
