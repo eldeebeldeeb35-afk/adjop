@@ -1,0 +1,8 @@
+{
+  "_note": "ألوان الموقع. عدّل 'extra' بعد ما تصف لي ستايل ح1.",
+  "size": [1920, 1080], "fps": 25,
+  "gold": "#d9ae5f", "goldDeep": "#a8813d", "ink": "#0d0b09", "cream": "#f1e9dc",
+  "fontDisplay": "motion/fonts/NotoKufi-700.ttf",
+  "fontBody": "motion/fonts/NotoKufi-700.ttf",
+  "extra": {}
+}

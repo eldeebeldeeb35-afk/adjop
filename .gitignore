@@ -5,3 +5,6 @@ next-env.d.ts
 *.tsbuildinfo
 .env*
 __pycache__/
+motion/episodes/*/raw.mp4
+motion/episodes/*/out/
+motion/episodes/*/analysis.json

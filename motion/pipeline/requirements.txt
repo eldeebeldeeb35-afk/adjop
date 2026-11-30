@@ -1,0 +1,6 @@
+faster-whisper
+mediapipe
+rembg[cpu]
+opencv-python-headless
+numpy
+pillow
