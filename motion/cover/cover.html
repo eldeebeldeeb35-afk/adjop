@@ -1,68 +1,70 @@
 <!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8">
 <style>
 @font-face{font-family:K;src:url(../fonts/NotoKufi-700.ttf);font-weight:700}
-:root{--gold:#d9ae5f;--deep:#a8813d;--ink:#0d0b09;--cream:#f1e9dc}
 *{margin:0;box-sizing:border-box}
-body{width:1280px;height:720px;overflow:hidden;background:var(--ink);font-family:K;position:relative}
-.bg{position:absolute;inset:0;background:
- radial-gradient(520px 420px at 27% 52%,rgba(217,174,95,.34),transparent 70%),
- radial-gradient(600px 500px at 82% 40%,rgba(217,174,95,.16),transparent 70%),
- linear-gradient(100deg,#1a140d 0%,#0d0b09 55%,#0a0908 100%)}
-.smoke{position:absolute;right:-60px;bottom:-80px;width:760px;height:520px;background:radial-gradient(closest-side,rgba(70,60,52,.55),transparent);filter:blur(30px)}
-svg.stars{position:absolute;inset:0}
-.person{position:absolute;right:-20px;bottom:-70px;height:800px;filter:drop-shadow(-4px 0 14px rgba(217,174,95,.35)) drop-shadow(0 0 40px rgba(0,0,0,.7))}
-.fade{position:absolute;right:0;bottom:0;width:640px;height:90px;background:linear-gradient(transparent,var(--ink) 92%)}
-svg.scale{position:absolute;left:40px;top:232px;width:600px;height:480px;filter:drop-shadow(0 0 28px rgba(217,174,95,.45))}
-.series{position:absolute;right:56px;top:36px;display:flex;align-items:center;gap:14px;color:var(--cream);font-size:27px}
-.series img{height:58px}
-.series b{color:var(--gold)}
-.t1{position:absolute;left:0;width:760px;top:34px;text-align:center;font-size:66px;line-height:1;color:var(--cream);text-shadow:0 6px 30px #000}
-.t2{position:absolute;left:0;width:760px;top:100px;text-align:center;font-size:102px;line-height:1.1;
- background:linear-gradient(180deg,#f6dc9c 0%,#d9ae5f 45%,#a8813d 100%);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 8px 22px rgba(0,0,0,.85))}
-.badge{position:absolute;left:60px;top:46px;padding:2px 28px;border-radius:60px;font-size:28px;color:var(--ink);background:var(--gold);box-shadow:0 0 26px rgba(217,174,95,.55)}
-.hl{position:absolute;font-size:50px;color:var(--gold);text-shadow:0 4px 16px #000}
+html{overflow:hidden}body{width:1280px;height:720px;overflow:hidden;position:relative;font-family:K;background:#120808}
+.layer{position:absolute;inset:0}
+/* خلفية: دخان أحمر يسار، هالة زرقاء/ذهبية يمين */
+.bg{background:
+ radial-gradient(420px 380px at 80% 36%,rgba(255,244,205,.95),rgba(255,214,130,.5) 35%,transparent 70%),
+ radial-gradient(560px 560px at 80% 40%,rgba(70,150,255,.75),transparent 72%),
+ linear-gradient(90deg,#2b0a0a 0%,#3a100d 30%,#241a2e 52%,#26406f 74%,#3d6aa6 100%)}
+.smoke{filter:blur(26px);background:
+ radial-gradient(300px 220px at 8% 82%,rgba(190,50,60,.85),transparent 70%),
+ radial-gradient(360px 240px at 30% 96%,rgba(150,40,50,.8),transparent 70%),
+ radial-gradient(300px 300px at 9% 34%,rgba(14,5,5,.55),transparent 70%),
+ radial-gradient(300px 220px at 44% 10%,rgba(20,8,8,.7),transparent 70%)}
+.rainbow{left:540px;top:-60px;width:760px;height:760px;border-radius:50%;filter:blur(3px);opacity:.75;
+ background:radial-gradient(closest-side,transparent 68%,rgba(255,60,60,.0) 69%,#e5484d 70%,#f5a524 73%,#f2e34c 76%,#4fd17a 79%,#3b9eff 82%,#7a5af8 85%,transparent 88%);
+ -webkit-mask:linear-gradient(200deg,#000 20%,transparent 62%);mask:linear-gradient(200deg,#000 20%,transparent 62%)}
+.ring{left:760px;top:6px;width:520px;height:520px;border-radius:50%;border:5px solid rgba(160,220,255,.8);box-shadow:0 0 40px 8px rgba(110,190,255,.7),inset 0 0 40px 6px rgba(110,190,255,.5);opacity:.85}
+.ring2{left:720px;top:-30px;width:600px;height:600px;border-radius:50%;border:2px solid rgba(255,225,150,.6);box-shadow:0 0 24px rgba(255,210,120,.6)}
+svg.mosque{position:absolute;left:470px;top:110px;width:330px;height:420px;opacity:.42;filter:blur(1.5px)}
+svg.fx{position:absolute;inset:0}
+/* الشخصية */
+.person{position:absolute;right:-30px;bottom:-78px;height:810px;filter:drop-shadow(0 0 22px rgba(255,200,110,.45)) drop-shadow(0 12px 30px rgba(0,0,0,.55))}
+/* الميزان فوق كف اليد */
+svg.scale{position:absolute;left:660px;top:222px;width:262px;height:218px;filter:drop-shadow(0 0 22px rgba(255,190,80,.9))}
+/* النصوص */
+.series{position:absolute;left:44px;width:640px;top:10px;text-align:center}
+.series .s1{font-size:30px;color:#ffe9b0;text-shadow:0 2px 8px #000}
+.series .s2{font-size:74px;line-height:1.1;color:transparent;background:linear-gradient(#fff3b8,#ffc13a 55%,#e8830f);-webkit-background-clip:text;filter:drop-shadow(0 4px 0 #5a2204) drop-shadow(0 0 14px rgba(255,150,40,.7))}
+.series .s3{margin-top:2px;font-size:26px;color:#fff;text-shadow:0 2px 8px #000;display:inline-block;padding:2px 22px;border-radius:30px;background:rgba(0,0,0,.35);border:1.5px solid rgba(255,200,110,.7)}
+.title{position:absolute;left:34px;width:660px;text-align:center;line-height:1}
+.title .row{position:absolute;left:0;width:660px;white-space:nowrap}
+.title .bk,.title .fr{position:absolute;left:0;width:660px;text-align:center}
+.title .bk{color:#3d0f02;-webkit-text-stroke:13px #3d0f02;filter:drop-shadow(0 8px 0 #3d0f02) drop-shadow(0 0 26px rgba(255,110,20,.95))}
+.title .fr{color:transparent;background:linear-gradient(180deg,#fff7c4 0%,#ffd04a 38%,#ff8a1f 72%,#d7390f 100%);-webkit-background-clip:text;filter:drop-shadow(0 0 1px #6a1a02)}
+.r1{top:214px;font-size:92px}.r2{top:306px;font-size:94px}
+.sub{position:absolute;left:34px;width:660px;top:480px;text-align:center;font-size:62px;color:#fff;text-shadow:0 0 18px rgba(255,140,40,.95),0 4px 10px #000}
+.badge{position:absolute;left:224px;top:470px;padding:8px 50px;border-radius:60px;font-size:50px;color:#3a1202;background:linear-gradient(#ffe28a,#ffb22e);box-shadow:0 0 24px rgba(255,170,50,.8),inset 0 2px 0 #fff3b8}
+.vignette{background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.55) 100%)}
 </style>
-<div class="bg"></div><div class="smoke"></div>
-<svg class="stars" id="stars" width="1280" height="720"></svg>
-<svg class="scale" viewBox="-40 0 600 470">
- <defs>
-  <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dc9c"/><stop offset=".5" stop-color="#d9ae5f"/><stop offset="1" stop-color="#8d6a30"/></linearGradient>
-  <radialGradient id="glow"><stop offset="0" stop-color="#ffe9ad" stop-opacity=".9"/><stop offset="1" stop-color="#d9ae5f" stop-opacity="0"/></radialGradient>
- </defs>
- <!-- عمود وقاعدة -->
- <rect x="248" y="70" width="24" height="330" rx="10" fill="url(#g)"/>
- <path d="M180 440h160l-20-40H200z" fill="url(#g)"/>
- <circle cx="260" cy="64" r="22" fill="url(#g)"/>
- <!-- العارضة مائلة: كفة الحلال أثقل -->
- <g transform="rotate(-7 260 74)"><rect x="40" y="68" width="440" height="14" rx="7" fill="url(#g)"/>
-  <circle cx="52" cy="75" r="10" fill="url(#g)"/><circle cx="468" cy="75" r="10" fill="url(#g)"/></g>
- <!-- كفة الحلال (يسار، أنزل) -->
- <g>
-  <path d="M52 86 L10 232 M52 86 L100 232" stroke="url(#g)" stroke-width="4" fill="none"/>
-  <ellipse cx="55" cy="170" rx="90" ry="70" fill="url(#glow)"/>
-  <path d="M-8 232h126c0 34-28 52-63 52s-63-18-63-52z" fill="url(#g)"/>
-  <!-- عملات وسنبلة -->
-  <g fill="url(#g)" stroke="#6b4f1f" stroke-width="2"><ellipse cx="30" cy="224" rx="26" ry="9"/><ellipse cx="62" cy="214" rx="26" ry="9"/><ellipse cx="94" cy="224" rx="26" ry="9"/><ellipse cx="62" cy="200" rx="26" ry="9"/></g>
-  <g stroke="#f6dc9c" stroke-width="3" fill="#d9ae5f"><path d="M62 190V120" fill="none"/>
-   <ellipse cx="50" cy="132" rx="6" ry="13" transform="rotate(-25 50 132)"/><ellipse cx="74" cy="132" rx="6" ry="13" transform="rotate(25 74 132)"/>
-   <ellipse cx="50" cy="154" rx="6" ry="13" transform="rotate(-25 50 154)"/><ellipse cx="74" cy="154" rx="6" ry="13" transform="rotate(25 74 154)"/><ellipse cx="62" cy="116" rx="6" ry="14"/></g>
- </g>
- <text x="55" y="322" text-anchor="middle" font-family="K" font-size="40" fill="#d9ae5f">حلال</text>
- <text x="468" y="236" text-anchor="middle" font-family="K" font-size="36" fill="#8f826f">حرام</text>
- <!-- كفة الحرام (يمين، أعلى): دخان داكن -->
- <g>
-  <path d="M468 28 L424 150 M468 28 L512 150" stroke="url(#g)" stroke-width="4" fill="none"/>
-  <path d="M410 150h116c0 30-26 46-58 46s-58-16-58-46z" fill="#6f5a33"/>
-  <g fill="#2b2620" opacity=".95"><circle cx="448" cy="130" r="22"/><circle cx="480" cy="122" r="26"/><circle cx="462" cy="102" r="20"/><circle cx="492" cy="96" r="16"/></g>
-  <g fill="#554a3d" opacity=".5"><circle cx="470" cy="78" r="14"/><circle cx="484" cy="56" r="10"/></g>
- </g>
+<div class="layer bg"></div><div class="layer smoke"></div>
+<div class="layer rainbow"></div><div class="layer ring2"></div><div class="layer ring"></div>
+<svg class="mosque" viewBox="0 0 360 460"><defs><linearGradient id="m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9e4f2"/><stop offset="1" stop-color="#6d7ea8"/></linearGradient></defs>
+ <g fill="url(#m)"><rect x="60" y="150" width="44" height="310"/><rect x="52" y="140" width="60" height="14"/><rect x="58" y="96" width="48" height="44"/><rect x="50" y="88" width="64" height="10"/><path d="M62 88 L82 18 L102 88z"/><circle cx="82" cy="12" r="6"/>
+ <path d="M170 460V330C170 250 215 200 275 150C335 200 380 250 380 330V460z"/><rect x="268" y="118" width="14" height="40"/><circle cx="275" cy="112" r="9"/></g></svg>
+<svg class="fx" id="fx" width="1280" height="720"></svg>
+<svg class="scale" viewBox="0 0 300 250"><defs>
+ <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0b0"/><stop offset=".5" stop-color="#f0b83e"/><stop offset="1" stop-color="#a86c14"/></linearGradient></defs>
+ <path d="M130 238h40l-6-14h-28z" fill="url(#g)"/><rect x="144" y="40" width="12" height="190" rx="5" fill="url(#g)"/><circle cx="150" cy="34" r="12" fill="url(#g)"/><path d="M150 4 L143 22h14z" fill="url(#g)"/>
+ <g transform="rotate(-4 150 44)"><rect x="20" y="40" width="260" height="8" rx="4" fill="url(#g)"/></g>
+ <g stroke="url(#g)" stroke-width="2" fill="none"><path d="M26 48 L-4 150M26 48 L56 150M274 48 L244 140M274 48 L304 140"/></g>
+ <path d="M-8 150h72c0 20-16 30-36 30s-36-10-36-30z" fill="url(#g)"/><path d="M236 140h72c0 20-16 30-36 30s-36-10-36-30z" fill="url(#g)"/>
 </svg>
-<img class="person" src="man.png"><div class="fade"></div>
-<div class="series"><b>سلسلة</b> لسه في رجوع <img src="logo.png"></div>
-<div class="t1">معادلة</div><div class="t2">الحلال والحرام</div>
-<div class="badge">الجزء الأول</div>
+<img class="person" src="man.png">
+<div class="layer vignette"></div>
+<div class="series"><div class="s1">سلسلة</div><div class="s2">لسه في رجوع</div><div class="s3">الحلقة الثالثة</div></div>
+<div class="title"><div class="row r1"><div class="bk">معادلة</div><div class="fr">معادلة</div></div><div class="row r2"><div class="bk">الحلال والحرام</div><div class="fr">الحلال والحرام</div></div></div>
+<div class="sub" id="sub"></div><div class="badge" id="badge">الجزء الثاني</div>
 <script>
-const s=document.getElementById('stars');let h='';let r=7;const rnd=()=>(r=(r*16807)%2147483647)/2147483647;
-for(let i=0;i<95;i++){const x=rnd()*1280,y=rnd()*720,z=.6+rnd()*2.4;h+=`<circle cx="${x}" cy="${y}" r="${z}" fill="#d9ae5f" opacity="${.25+rnd()*.7}"/>`}
-s.innerHTML=h;
+const q=new URLSearchParams(location.search);const sub=q.get('sub')||'';document.getElementById('sub').textContent=sub;if(sub){document.getElementById('badge').style.display='none'}
+// شرارات ونار: كثيفة يسار تحت وحوالين الشخصية
+let r=11;const rnd=()=>(r=(r*16807)%2147483647)/2147483647;let h='<defs><filter id="b"><feGaussianBlur stdDeviation="1.4"/></filter></defs>';
+for(let i=0;i<170;i++){const left=rnd()<.62;const x=left?rnd()*700:560+rnd()*720,y=left?200+rnd()*520:rnd()*720,z=.8+rnd()*3;
+ const col=['#ffb347','#ff7a1a','#ffe08a','#ff5a2a'][i%4];h+=`<circle cx="${x}" cy="${y}" r="${z}" fill="${col}" opacity="${.3+rnd()*.7}" filter="url(#b)"/>`}
+// صواعق حمراء يسار
+for(const d of ['M0 230 C80 250 120 300 220 310 S300 360 360 350','M0 420 C70 400 130 470 210 450','M0 120 C60 150 110 140 170 190']) h+=`<path d="${d}" stroke="#ff2a3a" stroke-width="2.2" fill="none" opacity=".75" style="filter:drop-shadow(0 0 6px #ff2a3a)"/>`;
+document.getElementById('fx').innerHTML=h;
 </script></html>

@@ -1,0 +1,68 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8">
+<style>
+@font-face{font-family:K;src:url(../fonts/NotoKufi-700.ttf);font-weight:700}
+:root{--gold:#d9ae5f;--deep:#a8813d;--ink:#0d0b09;--cream:#f1e9dc}
+*{margin:0;box-sizing:border-box}
+body{width:1280px;height:720px;overflow:hidden;background:var(--ink);font-family:K;position:relative}
+.bg{position:absolute;inset:0;background:
+ radial-gradient(520px 420px at 27% 52%,rgba(217,174,95,.34),transparent 70%),
+ radial-gradient(600px 500px at 82% 40%,rgba(217,174,95,.16),transparent 70%),
+ linear-gradient(100deg,#1a140d 0%,#0d0b09 55%,#0a0908 100%)}
+.smoke{position:absolute;right:-60px;bottom:-80px;width:760px;height:520px;background:radial-gradient(closest-side,rgba(70,60,52,.55),transparent);filter:blur(30px)}
+svg.stars{position:absolute;inset:0}
+.person{position:absolute;right:-20px;bottom:-70px;height:800px;filter:drop-shadow(-4px 0 14px rgba(217,174,95,.35)) drop-shadow(0 0 40px rgba(0,0,0,.7))}
+.fade{position:absolute;right:0;bottom:0;width:640px;height:90px;background:linear-gradient(transparent,var(--ink) 92%)}
+svg.scale{position:absolute;left:40px;top:232px;width:600px;height:480px;filter:drop-shadow(0 0 28px rgba(217,174,95,.45))}
+.series{position:absolute;right:56px;top:36px;display:flex;align-items:center;gap:14px;color:var(--cream);font-size:27px}
+.series img{height:58px}
+.series b{color:var(--gold)}
+.t1{position:absolute;left:0;width:760px;top:34px;text-align:center;font-size:66px;line-height:1;color:var(--cream);text-shadow:0 6px 30px #000}
+.t2{position:absolute;left:0;width:760px;top:100px;text-align:center;font-size:102px;line-height:1.1;
+ background:linear-gradient(180deg,#f6dc9c 0%,#d9ae5f 45%,#a8813d 100%);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 8px 22px rgba(0,0,0,.85))}
+.badge{position:absolute;left:60px;top:46px;padding:2px 28px;border-radius:60px;font-size:28px;color:var(--ink);background:var(--gold);box-shadow:0 0 26px rgba(217,174,95,.55)}
+.hl{position:absolute;font-size:50px;color:var(--gold);text-shadow:0 4px 16px #000}
+</style>
+<div class="bg"></div><div class="smoke"></div>
+<svg class="stars" id="stars" width="1280" height="720"></svg>
+<svg class="scale" viewBox="-40 0 600 470">
+ <defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dc9c"/><stop offset=".5" stop-color="#d9ae5f"/><stop offset="1" stop-color="#8d6a30"/></linearGradient>
+  <radialGradient id="glow"><stop offset="0" stop-color="#ffe9ad" stop-opacity=".9"/><stop offset="1" stop-color="#d9ae5f" stop-opacity="0"/></radialGradient>
+ </defs>
+ <!-- عمود وقاعدة -->
+ <rect x="248" y="70" width="24" height="330" rx="10" fill="url(#g)"/>
+ <path d="M180 440h160l-20-40H200z" fill="url(#g)"/>
+ <circle cx="260" cy="64" r="22" fill="url(#g)"/>
+ <!-- العارضة مائلة: كفة الحلال أثقل -->
+ <g transform="rotate(-7 260 74)"><rect x="40" y="68" width="440" height="14" rx="7" fill="url(#g)"/>
+  <circle cx="52" cy="75" r="10" fill="url(#g)"/><circle cx="468" cy="75" r="10" fill="url(#g)"/></g>
+ <!-- كفة الحلال (يسار، أنزل) -->
+ <g>
+  <path d="M52 86 L10 232 M52 86 L100 232" stroke="url(#g)" stroke-width="4" fill="none"/>
+  <ellipse cx="55" cy="170" rx="90" ry="70" fill="url(#glow)"/>
+  <path d="M-8 232h126c0 34-28 52-63 52s-63-18-63-52z" fill="url(#g)"/>
+  <!-- عملات وسنبلة -->
+  <g fill="url(#g)" stroke="#6b4f1f" stroke-width="2"><ellipse cx="30" cy="224" rx="26" ry="9"/><ellipse cx="62" cy="214" rx="26" ry="9"/><ellipse cx="94" cy="224" rx="26" ry="9"/><ellipse cx="62" cy="200" rx="26" ry="9"/></g>
+  <g stroke="#f6dc9c" stroke-width="3" fill="#d9ae5f"><path d="M62 190V120" fill="none"/>
+   <ellipse cx="50" cy="132" rx="6" ry="13" transform="rotate(-25 50 132)"/><ellipse cx="74" cy="132" rx="6" ry="13" transform="rotate(25 74 132)"/>
+   <ellipse cx="50" cy="154" rx="6" ry="13" transform="rotate(-25 50 154)"/><ellipse cx="74" cy="154" rx="6" ry="13" transform="rotate(25 74 154)"/><ellipse cx="62" cy="116" rx="6" ry="14"/></g>
+ </g>
+ <text x="55" y="322" text-anchor="middle" font-family="K" font-size="40" fill="#d9ae5f">حلال</text>
+ <text x="468" y="236" text-anchor="middle" font-family="K" font-size="36" fill="#8f826f">حرام</text>
+ <!-- كفة الحرام (يمين، أعلى): دخان داكن -->
+ <g>
+  <path d="M468 28 L424 150 M468 28 L512 150" stroke="url(#g)" stroke-width="4" fill="none"/>
+  <path d="M410 150h116c0 30-26 46-58 46s-58-16-58-46z" fill="#6f5a33"/>
+  <g fill="#2b2620" opacity=".95"><circle cx="448" cy="130" r="22"/><circle cx="480" cy="122" r="26"/><circle cx="462" cy="102" r="20"/><circle cx="492" cy="96" r="16"/></g>
+  <g fill="#554a3d" opacity=".5"><circle cx="470" cy="78" r="14"/><circle cx="484" cy="56" r="10"/></g>
+ </g>
+</svg>
+<img class="person" src="man.png"><div class="fade"></div>
+<div class="series"><b>سلسلة</b> لسه في رجوع <img src="logo.png"></div>
+<div class="t1">معادلة</div><div class="t2">الحلال والحرام</div>
+<div class="badge">الجزء الأول</div>
+<script>
+const s=document.getElementById('stars');let h='';let r=7;const rnd=()=>(r=(r*16807)%2147483647)/2147483647;
+for(let i=0;i<95;i++){const x=rnd()*1280,y=rnd()*720,z=.6+rnd()*2.4;h+=`<circle cx="${x}" cy="${y}" r="${z}" fill="#d9ae5f" opacity="${.25+rnd()*.7}"/>`}
+s.innerHTML=h;
+</script></html>
