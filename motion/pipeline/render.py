@@ -12,7 +12,7 @@ cues = json.load(open(d / "cues.json")); pad = float(sys.argv[sys.argv.index("--
 sess = new_session("u2net_human_seg")
 cap = cv2.VideoCapture(ep["video"]); vfps = cap.get(cv2.CAP_PROP_FPS); total = cap.get(cv2.CAP_PROP_FRAME_COUNT) / vfps
 
-def end(c): return c["t"] + (c["dur"] if c["kind"] == "word" else c["gap"] * len(c["items"]) + 1.5)
+def end(c): return c["t"] + (c["dur"] if c["kind"] in ("word", "card") else c["gap"] * len(c["items"]) + 1.5)
 wins = [(0, total)] if "--full" in sys.argv else []
 if not wins:
     for c in cues:

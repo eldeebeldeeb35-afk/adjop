@@ -47,6 +47,20 @@ def draw_cue(img, c, t):
     """img: RGBA بحجم الفريم. t: ثانية الفيديو."""
     dt = t - c["t"]
     if dt < 0: return
+    if c["kind"] == "card":  # آية/حديث: كارت سفلي بخط ذهبي رفيع
+        if dt > c["dur"] + .5: return
+        k = ("c", c["text"], c["src"])
+        if k not in _cache:
+            L = Image.new("RGBA", (1500, 260), (0, 0, 0, 0)); d = ImageDraw.Draw(L)
+            d.rounded_rectangle((0, 0, 1499, 259), 18, fill=(13, 11, 9, 215), outline=COL["gold"], width=2)
+            f = font(S["fontBody"], 54); w = f.getbbox(c["text"])[2]
+            f = font(S["fontBody"], max(34, int(54 * min(1, 1360 / max(w, 1)))))
+            d.text((750, 108), c["text"], font=f, fill=COL["gold"], anchor="mm")
+            if c["src"]: d.text((750, 205), c["src"], font=font(S["fontBody"], 30), fill=COL["cream"], anchor="mm")
+            _cache[k] = L
+        a = min(1, dt / .4) * (max(0, 1 - (dt - c["dur"]) / .5) if dt > c["dur"] else 1)
+        paste_center(img, _cache[k], 960, 900 + (1 - pop(dt / .6)) * 60, 1, a)
+        return
     if c["kind"] == "word":
         if dt > c["dur"] + .35: return
         k = ("w", c["text"], c["color"])

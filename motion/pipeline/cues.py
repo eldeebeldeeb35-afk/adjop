@@ -26,7 +26,9 @@ for tr in ep["triggers"]:
             if toks[i:i + len(pt)] != pt: continue
             t0, t1 = words[i]["t0"], words[i + len(pt) - 1]["t1"]
             hand = raised_hand(pose_at(t0))
-            if "list" in tr:
+            if "card" in tr:
+                cues.append({"kind": "card", "t": t0, "dur": tr.get("dur", 6), "text": tr["card"], "src": tr.get("src", "")})
+            elif "list" in tr:
                 cues.append({"kind": "list", "t": t0, "items": tr["list"], "gap": tr.get("gap", 1.6)})
             else:
                 x, y = hand if hand else (W * (.72 if tr["side"] == "right" else .28), H * .3)
