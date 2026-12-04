@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { signOut } from "firebase/auth";
-import { collection, doc, getDoc, onSnapshot, orderBy, query, updateDoc } from "firebase/firestore";
-import { fb, firebaseReady } from "@/lib/firebase";
+import { collection, deleteDoc, doc, getDoc, onSnapshot, orderBy, query, setDoc, updateDoc } from "firebase/firestore";
+import { fb, firebaseReady, isOwnerUser } from "@/lib/firebase";
 import { FLOW, STATUS, dateAr, egp, type Customer, type Order, type OrderStatus } from "@/lib/orders";
 import { NotConfigured, StatusPill, btnGhost, btnGold, card, field, useAuth } from "./Account";
 
@@ -99,6 +99,8 @@ function AdminOrder({ o, customer, onZoom }: { o: Order; customer?: Customer; on
 export default function Admin() {
   const user = useAuth();
   const [allowed, setAllowed] = useState<boolean | undefined>(undefined);
+  const [owner, setOwner] = useState(false);
+  const [admins, setAdmins] = useState<Set<string>>(new Set());
   const [orders, setOrders] = useState<Order[]>([]);
   const [customers, setCustomers] = useState<Customer[]>([]);
   const [tab, setTab] = useState<"orders" | "customers">("orders");
@@ -110,11 +112,15 @@ export default function Admin() {
     if (!user) return setAllowed(user === null ? false : undefined);
     const { db } = fb()!;
     let unsubs: (() => void)[] = [];
-    getDoc(doc(db, "admins", user.uid))
-      .then((s) => {
-        setAllowed(s.exists());
-        if (!s.exists()) return;
+    let alive = true;
+    Promise.all([isOwnerUser(user), getDoc(doc(db, "admins", user.uid)).then((s) => s.exists(), () => false)])
+      .then(([isOwner, listed]) => {
+        if (!alive) return;
+        setOwner(isOwner);
+        setAllowed(isOwner || listed);
+        if (!isOwner && !listed) return;
         unsubs = [
+          onSnapshot(collection(db, "admins"), (snap) => setAdmins(new Set(snap.docs.map((d) => d.id))), () => {}),
           onSnapshot(query(collection(db, "orders"), orderBy("createdAt", "desc")), (snap) =>
             setOrders(snap.docs.map((d) => ({ id: d.id, ...d.data() }) as Order)),
           ),
@@ -122,8 +128,21 @@ export default function Admin() {
         ];
       })
       .catch(() => setAllowed(false));
-    return () => unsubs.forEach((u) => u());
+    return () => {
+      alive = false;
+      unsubs.forEach((u) => u());
+    };
   }, [user]);
+
+  // only the owner can make someone an admin or take it back (firestore.rules checks this too)
+  const toggleAdmin = async (c: Customer) => {
+    const { db } = fb()!;
+    if (admins.has(c.uid)) {
+      if (confirm(`تشيل صلاحية الأدمن من ${c.name}؟`)) await deleteDoc(doc(db, "admins", c.uid));
+    } else if (confirm(`تخلي ${c.name} أدمن؟ هيقدر يشوف كل الطلبات والعملاء ويحدد الأسعار.`)) {
+      await setDoc(doc(db, "admins", c.uid), { name: c.name.slice(0, 80) });
+    }
+  };
 
   const byUid = useMemo(() => Object.fromEntries(customers.map((c) => [c.uid, c])), [customers]);
   const shown = orders.filter(
@@ -200,7 +219,7 @@ export default function Admin() {
         </section>
       ) : (
         <section className="overflow-x-auto rounded-2xl border border-line">
-          <table className="w-full min-w-[560px] text-sm">
+          <table className="w-full min-w-[660px] text-sm">
             <thead className="bg-coal text-sand">
               <tr>
                 <th className="p-3 text-start font-normal">الاسم</th>
@@ -208,6 +227,7 @@ export default function Admin() {
                 <th className="p-3 text-start font-normal">الموبايل</th>
                 <th className="p-3 text-start font-normal">الطلبات</th>
                 <th className="p-3 text-start font-normal">من</th>
+                <th className="p-3 text-start font-normal">الصلاحية</th>
               </tr>
             </thead>
             <tbody>
@@ -230,6 +250,19 @@ export default function Admin() {
                     </td>
                     <td className="p-3 tabular-nums">{orders.filter((o) => o.uid === c.uid).length.toLocaleString("ar-EG")}</td>
                     <td className="p-3 text-sand">{dateAr(c.createdAt)}</td>
+                    <td className="p-3">
+                      {owner && c.uid !== user.uid ? (
+                        <button
+                          type="button"
+                          onClick={() => toggleAdmin(c)}
+                          className={`rounded-full border px-3 py-1 text-xs ${admins.has(c.uid) ? "border-gold bg-gold/10 text-gold" : "border-line text-sand hover:text-cream"}`}
+                        >
+                          {admins.has(c.uid) ? "أدمن · شيل" : "خليه أدمن"}
+                        </button>
+                      ) : admins.has(c.uid) || c.uid === user.uid ? (
+                        <span className="text-xs text-gold">أدمن</span>
+                      ) : null}
+                    </td>
                   </tr>
                 ))}
             </tbody>

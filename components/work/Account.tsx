@@ -12,7 +12,7 @@ import {
   type User,
 } from "firebase/auth";
 import { addDoc, collection, doc, getDoc, onSnapshot, query, serverTimestamp, setDoc, updateDoc, where } from "firebase/firestore";
-import { fb, firebaseReady } from "@/lib/firebase";
+import { fb, firebaseReady, isOwnerUser } from "@/lib/firebase";
 import { dipPricing } from "@/content/site";
 import {
   STATUS,
@@ -354,7 +354,9 @@ export default function Account() {
     if (!user) return setCustomer(user === null ? null : undefined);
     const { db } = fb()!;
     getDoc(doc(db, "customers", user.uid)).then((s) => setCustomer(s.exists() ? ({ uid: user.uid, ...s.data() } as Customer) : null));
-    getDoc(doc(db, "admins", user.uid)).then((s) => setAdmin(s.exists())).catch(() => setAdmin(false));
+    Promise.all([isOwnerUser(user), getDoc(doc(db, "admins", user.uid)).then((s) => s.exists(), () => false)])
+      .then(([o, a]) => setAdmin(o || a))
+      .catch(() => setAdmin(false));
     if (new URLSearchParams(window.location.search).get("new")) setShowNew(true);
     return onSnapshot(query(collection(db, "orders"), where("uid", "==", user.uid)), (snap) =>
       setOrders(snap.docs.map((d) => ({ id: d.id, ...d.data() }) as Order)),
