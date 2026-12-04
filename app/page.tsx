@@ -16,7 +16,6 @@ export default function Page() {
           { href: "#episodes", label: "الحلقات" },
           { href: "#contact", label: "تواصل" },
         ]}
-        cta={{ href: "/work/", label: "شغلي ←" }}
       />
       <CursorGlow />
       <main>
