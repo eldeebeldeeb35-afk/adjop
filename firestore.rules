@@ -2,20 +2,34 @@ rules_version = '2';
 
 // D.I.P customer accounts and orders.
 // - Each customer reads and edits only their own profile and orders.
-// - The admin (any user with a document at admins/{uid}) reads everything,
-//   sets prices and moves orders between stages.
+// - The owner (recognised by the SHA-256 of his verified Google email) and
+//   anyone with a document at admins/{uid} are admins: they read everything,
+//   set prices and move orders between stages.
+// - Only the owner adds or removes admins (from the admin page).
 // - Prices that are fixed (colour separation, film printing) are checked here,
 //   so a customer cannot send a lower total from the browser.
 service cloud.firestore {
   match /databases/{database}/documents {
 
     function signedIn() { return request.auth != null; }
-    function isAdmin() { return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+    function isOwnerEmail() {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && hashing.sha256(request.auth.token.email.lower()).toHexString().lower()
+           == '95a4ea35e9970d50a67e79e9b1f77e0b63326d47e9de4d077142e983659f9f18';
+    }
+    function isAdmin() {
+      return isOwnerEmail()
+        || (signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
     function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
 
     match /admins/{uid} {
-      allow read: if isOwner(uid);
-      allow write: if false; // added by hand in the Firebase console
+      allow read: if isOwner(uid) || isAdmin();
+      allow create, update: if isOwnerEmail()
+        && request.resource.data.keys().hasOnly(['name'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 80;
+      allow delete: if isOwnerEmail();
     }
 
     match /customers/{uid} {
