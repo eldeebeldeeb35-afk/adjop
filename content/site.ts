@@ -21,13 +21,21 @@ export const links = {
   facebook: "https://www.facebook.com/share/1J6HRgC4Vg/",
   tiktok: "https://www.tiktok.com/@hamdyeldeeb9",
   instagram: "https://www.instagram.com/eldeebeldeeb23",
-  work: "https://www.facebook.com/profile.php?id=100088481756405", // صفحة D.I.P على فيسبوك: فصل الألوان والطباعة
+  work: "https://www.facebook.com/profile.php?id=100088481756405", // صفحة D.I.P على فيسبوك (اللينك في الموقع بيفتح صفحة /work/)
+  studio: "https://eldeebeldeeb35-afk.github.io/clacket-studio/", // استوديو كلاكت
   email: "", // TODO: إيميل للتواصل
 };
 
 export const youtubeChannelId = "UCbmQG5ZloQge0MkvPRsVxRw";
 
-// ---------- صفحة الشغل: D.I.P (تصميم وفصل ألوان وطباعة) ----------
+// ---------- قايمة «طباعة واستوديو» في أعلى كل صفحة ----------
+// href اللي بيبدأ بـ "/" صفحة جوّه الموقع؛ غير كده لينك لموقع تاني.
+export const ventures = [
+  { key: "dip", label: "طباعة", name: "D.I.P", note: "تصميم وفصل ألوان وطباعة سلك سكرين", href: "/work/" },
+  { key: "studio", label: "استوديو", name: "Studio Klakit", note: "استوديو تصوير بالساعة", href: "https://eldeebeldeeb35-afk.github.io/clacket-studio/" },
+] as const;
+
+// ---------- صفحة D.I.P (تصميم وفصل ألوان وطباعة) ----------
 export const work = {
   brand: "D.I.P",
   role: "تصميم وفصل ألوان وطباعة سلك سكرين",
